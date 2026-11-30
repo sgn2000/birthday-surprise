@@ -71,10 +71,11 @@ function startCelebration() {
   if (celebrated) return;
   celebrated = true;
 
-  C("countdown").hidden = true;
+  document.querySelector(".page").hidden = true;
   C("celebration").hidden = false;
 
   startFireworks();
+
   playSong().catch(() => {
     C("soundBtn").hidden = false;
   });
