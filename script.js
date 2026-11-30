@@ -66,8 +66,6 @@ photo.addEventListener("click", () => {
 });
 
 // ---------- Celebration ----------
-let celebrated = false;
-const C = (id) => document.getElementById(id);
 
 function startCelebration() {
   if (celebrated) return;
