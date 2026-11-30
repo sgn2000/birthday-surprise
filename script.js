@@ -1,5 +1,5 @@
 // Birthday target: 1 December 2026 at 00:00, India Standard Time (UTC+05:30).
-const target = Date.now() + 30 * 1000;
+const target = new Date("2026-12-01T00:00:00+05:30").getTime();
 
 const $ = (id) => document.getElementById(id);
 
