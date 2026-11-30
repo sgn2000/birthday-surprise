@@ -2,6 +2,8 @@
 const target = new Date("2026-12-01T00:00:00+05:30").getTime();
 
 const $ = (id) => document.getElementById(id);
+let celebrated = false;
+const C = (id) => document.getElementById(id);
 
 function pad(n) {
   return String(n).padStart(2, "0");
