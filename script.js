@@ -70,10 +70,18 @@ const C = (id) => document.getElementById(id);
 function startCelebration() {
   if (celebrated) return;
   celebrated = true;
+
+  C("countdown").hidden = true;
   C("celebration").hidden = false;
+
   startFireworks();
-  playSong().catch(() => { C("soundBtn").hidden = false; });
-  setTimeout(() => { C("goBtn").hidden = false; }, 4000);
+  playSong().catch(() => {
+    C("soundBtn").hidden = false;
+  });
+
+  setTimeout(() => {
+    C("goBtn").hidden = false;
+  }, 4000);
 }
 
 const NOTES = [["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
