@@ -1,5 +1,5 @@
 // Birthday target: 1 December 2026 at 00:00, India Standard Time (UTC+05:30).
-const target = new Date("2026-12-01T00:00:00+05:30").getTime();
+const target = Date.now() + 30 * 1000;
 
 const $ = (id) => document.getElementById(id);
 
@@ -163,7 +163,62 @@ C("memes").addEventListener("click", () => {
   if (mi >= MEMES.length) { C("memes").hidden = true; C("finale").hidden = false; return; }
   showMeme();
 });
+// Replay is handled by the listener in the Surprise portrait video section below.
+
+
+// ---------- Surprise portrait video ----------
+const videoReel = C("videoReel");
+const surpriseVideo = C("surpriseVideo");
+const videoBtn = C("videoBtn");
+const videoClose = C("videoClose");
+const videoReplay = C("videoReplay");
+
+function openSurpriseVideo() {
+  C("finale").hidden = true;
+  videoReel.hidden = false;
+
+  // Start from the beginning every time the surprise is opened.
+  surpriseVideo.currentTime = 0;
+
+  // A real button click allows normal video playback with sound.
+  surpriseVideo.muted = false;
+  const playPromise = surpriseVideo.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      // If the browser blocks sound/playback, the native video controls remain available.
+      surpriseVideo.controls = true;
+    });
+  }
+}
+
+function closeSurpriseVideo() {
+  surpriseVideo.pause();
+  surpriseVideo.currentTime = 0;
+  videoReel.hidden = true;
+  C("finale").hidden = false;
+}
+
+videoBtn.addEventListener("click", openSurpriseVideo);
+videoClose.addEventListener("click", closeSurpriseVideo);
+
+videoReplay.addEventListener("click", () => {
+  surpriseVideo.currentTime = 0;
+  surpriseVideo.play().catch(() => {});
+});
+
+// When the portrait video reaches the end, return to the birthday finale.
+surpriseVideo.addEventListener("ended", () => {
+  videoReel.hidden = true;
+  C("finale").hidden = false;
+});
+
+// ---------- Replay flow ----------
 C("replayBtn").addEventListener("click", () => {
-  C("finale").hidden = true; C("party").hidden = false;
+  surpriseVideo.pause();
+  surpriseVideo.currentTime = 0;
+  videoReel.hidden = true;
+  C("finale").hidden = true;
+  C("party").hidden = false;
   playSong().catch(() => { C("soundBtn").hidden = false; });
 });

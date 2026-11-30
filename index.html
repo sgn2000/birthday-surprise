@@ -71,13 +71,41 @@
         <p class="meme-line" id="memeLine"></p>
         <p class="meme-sub" id="memeSub"></p>
       </article>
-      <p class="meme-tap">tap for next ➜</p>
+      <p class="meme-tap" id="memeTap">tap for next ➜</p>
+    </div>
+
+    <!-- Vertical Instagram-Reel-style surprise video -->
+    <div class="video-reel" id="videoReel" hidden aria-live="polite">
+      <div class="video-reel-shell">
+        <video
+          id="surpriseVideo"
+          class="surprise-video"
+          src="video/portrait.mp4"
+          playsinline
+          preload="metadata"
+          controls
+        ></video>
+
+        <div class="video-topbar">
+          <span class="video-title">A special surprise for Pavithra 💖</span>
+          <button class="video-close" id="videoClose" type="button" aria-label="Close video">×</button>
+        </div>
+
+        <div class="video-bottom">
+          <div>
+            <strong>For Pavithra ❤️</strong>
+            <span>Something special, just for you...</span>
+          </div>
+          <button class="video-replay" id="videoReplay" type="button">↻</button>
+        </div>
+      </div>
     </div>
 
     <div class="finale" id="finale" hidden>
       <div class="finale-photo"><img src="images/pavi.jpeg" alt="Pavithra smiling"></div>
       <h2>Happy Birthday<br>Pavithra! 🎂</h2>
       <p>Ennaikum ippadiye sirichikitte iru 💖<br>Meme-la mattum dhaan comedy… nee eppovume gethu! 😎</p>
+      <button class="video-surprise-btn" id="videoBtn" type="button">🎬 Surprise Video</button>
       <button class="go-btn" id="replayBtn" type="button">Once more 🔁</button>
     </div>
   </section>
